@@ -1,55 +1,53 @@
-import React, { useState } from 'react';
-import Header from "./components/Header";
+import React, {useState} from 'react';
+import Header from './components/Header';
 import TaskForm from './components/TaskForm';
 import TaskList from './components/TaskList';
-
-function App() {
+function App(){
   const [tasks, setTasks] = useState([
     {
-      id: 1,
+      id: 1, 
       title: "Review JavaScript",
       subject: "Programming",
       priority: "High",
-      status: "Pending"
+      status: "Pending",
     }
   ]);
-
-  // TODO 1: Create a function to add a task
+  // Add task function 
   function handleAddTask(newTask){
     setTasks((prev) => [
-      ...prev, 
-      {...newTask, 
-        id: crypto.randomUUID()
+      ...prev,
+      {
+        ...newTask, // copies the existing newTask props
+        id: crypto.randomUUID(), // assign a unique id 
       }
     ]);
   }
-  // TODO 2: Create a function to delete a task
+  // Delete task function 
   function handleDeleteTask(id){
-    setTasks((prev) => prev.filter((task) => task.id !== id));
+    setTasks((prev) => prev.filter((task) => task.id !== id)); 
   }
-  // // TODO 3: Create a function to update task status
+  
+  // Update Task status 
+  // if a task is Pending, change it to Completed
+  // if a task is Completed, change it to Pending
+
   function handleToggleComplete(id){
-    setTasks(prev => 
-      prev.map(task => 
-        task.id === id 
-          ? {
-            ...task, 
-            status: task.status === "Completed"
-              ? "Pending"
-              : "Completed"
-          }
-          : task
-      )
-    );
+    setTasks(prev => prev.map((task) =>
+      task.id === id ? {
+        ...task, // copies the existing task props 
+        // update the status by checking the current status
+        // if it is Pending change to Completed; otherwise, Completed
+        status: task.status === "Completed" 
+          ? "Pending" : "Completed"
+      }
+      : task // if the id doesn't match, keep the same task props
+    ));
   }
   return (
     <>
-      <Header />
-
+      <Header> </Header>
       <main>
-
-        <TaskForm onAddTask={handleAddTask}/>
-
+        <TaskForm onAddTask={handleAddTask}></TaskForm>
         <TaskList 
           tasks={tasks}
           onDeleteTask={handleDeleteTask}
@@ -57,7 +55,7 @@ function App() {
         />
       </main>
     </>
-  );
-}
+  )
 
-export default App;
+}
+export default App
